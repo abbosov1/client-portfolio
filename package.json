@@ -1,0 +1,9 @@
+{
+  "name": "abduqodir-ai-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Abduqodir Abdujalilov (abduqodir_ai) — Modular AI Video Creator Portfolio with Hidden Admin Panel & Telegram Bot CMS",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

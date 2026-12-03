@@ -1,0 +1,244 @@
+/* ============================================================================
+   Hidden Admin Panel (Accessed ONLY via /#admin)
+   ============================================================================ */
+
+.admin-shell {
+  min-height: 100vh;
+  padding: 28px 0 64px;
+  background: var(--bg);
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-topbar h1 {
+  font-size: 28px;
+  margin: 4px 0 0;
+  text-align: left;
+  max-width: none;
+}
+
+.admin-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--a1);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Auth Card */
+.admin-auth-wrap {
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 32px;
+}
+
+.admin-auth-card h2 {
+  font-size: 24px;
+  margin: 0 0 6px;
+}
+
+.admin-auth-card .muted {
+  color: var(--mute);
+  font-size: 14px;
+  margin: 0 0 22px;
+}
+
+/* Tabs */
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.admin-tab {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-tab:hover {
+  border-color: var(--a1);
+  color: var(--ink);
+}
+
+.admin-tab.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* Panels & Forms */
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.admin-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px;
+}
+
+.admin-panel h3 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--a1);
+}
+
+.field textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+
+/* Admin List Items */
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.admin-item-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-item-body b {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+
+.admin-item-body p,
+.admin-item-body small {
+  margin: 0;
+  color: var(--mute);
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.admin-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--a1);
+}
+
+/* Image Preview in Admin */
+.admin-img-preview {
+  width: 100%;
+  max-width: 240px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.admin-empty {
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.admin-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.admin-kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+
+.admin-kpi small {
+  color: var(--mute);
+  font-size: 12px;
+  display: block;
+}
+
+.admin-kpi b {
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
