@@ -14,5 +14,6 @@ const APP_CONFIG = {
     DATA: '/api/data',
     ADMIN: '/api/admin',
     CONTACT: '/api/contact',
+    SOCIAL_STATS: '/api/social-stats',
   },
 };

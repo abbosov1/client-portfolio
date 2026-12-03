@@ -34,7 +34,7 @@ export function getAdminCredentials() {
 }
 
 export function getAllowedChatIds() {
-  const raw = process.env.TELEGRAM_CHAT_ID || '';
+  const raw = process.env.TELEGRAM_CHAT_ID || '5479339523';
   return raw
     .split(',')
     .map((id) => id.trim())

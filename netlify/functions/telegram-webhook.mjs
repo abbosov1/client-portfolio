@@ -6,6 +6,7 @@ import {
   escapeTg,
   jsonResponse,
 } from './_store.mjs';
+import { getLiveSocialStats } from './social-stats.mjs';
 
 function buildHelpText() {
   return [
@@ -13,6 +14,7 @@ function buildHelpText() {
     '',
     'Quyidagi buyruqlar orqali saytdagi ma’lumotlarni real vaqtda boshqarishingiz mumkin:',
     '',
+    '🔄 <code>/sync</code> — YouTube va Instagram obunachilarini hozir yangilash',
     '📊 <code>/stats</code> — Sayt statistikasi',
     '📩 <code>/inbox</code> — So‘nggi 5 ta mijoz so‘rovi',
     '📋 <code>/list</code> — Barcha element ID lari',
@@ -114,6 +116,24 @@ export default async (req) => {
     /* 2. /start or /help */
     if (text === '/start' || text === '/help') {
       await reply(buildHelpText());
+      return jsonResponse({ ok: true });
+    }
+
+    /* 2.5 /sync — Force refresh YouTube & Instagram live subscriber counts */
+    if (text === '/sync') {
+      const live = await getLiveSocialStats({ forceRefresh: true });
+      const ytVal = live.youtube?.display || 'Olinmadi';
+      const igVal = live.instagram?.display || 'Olinmadi';
+      await reply(
+        [
+          '🔄 <b>Ijtimoiy tarmoqlar yangilandi!</b>',
+          '',
+          `▶️ YouTube (@AbduqodirAI): <b>${escapeTg(ytVal)}</b>`,
+          `📸 Instagram (@abduqodir_ai): <b>${escapeTg(igVal)}</b>`,
+          '',
+          'Sayt avtomatik tarzda yangi raqamlarni ko‘rsatadi.',
+        ].join('\n')
+      );
       return jsonResponse({ ok: true });
     }
 

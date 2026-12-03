@@ -62,9 +62,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Render immediately with local/default data
   syncRouteView();
 
-  // Hydrate from Netlify Blobs cloud store if deployed
-  const updated = await fetchRemoteData();
-  if (updated) {
+  // Hydrate from Netlify Blobs cloud store + live YouTube/Instagram counts
+  const [updated, liveSocial] = await Promise.all([
+    fetchRemoteData(),
+    fetchLiveSocialStats(false),
+  ]);
+
+  if (updated || liveSocial) {
+    if (liveSocial) applySocialStatsToAppData(liveSocial);
     if (isAdminHash()) {
       renderAdminView();
     } else {

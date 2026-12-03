@@ -177,7 +177,10 @@ function renderAdminTabBody() {
         </form>
 
         <div class="admin-panel">
-          <h3>Mavjud statistikalar</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+            <h3 style="margin:0">Mavjud statistikalar</h3>
+            <button id="sync-social-btn" type="button" class="btn sm" onclick="handleForceSyncSocial()">🔄 YouTube &amp; Instagram yangilash</button>
+          </div>
           <div class="admin-list">
             ${
               appData.stats.length
@@ -703,4 +706,26 @@ async function deleteInboxItem(id) {
   await persistData();
   renderAdminView();
   showToast('Xabar o‘chirildi');
+}
+
+async function handleForceSyncSocial() {
+  const btn = document.getElementById('sync-social-btn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Yangilanmoqda...';
+  }
+  const live = await fetchLiveSocialStats(true);
+  if (live && (live.youtube || live.instagram)) {
+    renderPortfolio();
+    renderAdminView();
+    const yt = live.youtube?.display || '—';
+    const ig = live.instagram?.display || '—';
+    showToast(`Yangilandi! YouTube: ${yt} · Instagram: ${ig}`);
+  } else {
+    showToast('Jonli statistika faqat Netlify’da ishlaydi', true);
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '🔄 YouTube & Instagram yangilash';
+    }
+  }
 }

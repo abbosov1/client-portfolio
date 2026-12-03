@@ -218,3 +218,69 @@ async function persistData() {
   }
   return false;
 }
+
+function applySocialStatsToAppData(live) {
+  if (!live || (!live.youtube && !live.instagram)) return false;
+  let changed = false;
+
+  if (live.instagram && live.instagram.display) {
+    const igVal = live.instagram.display;
+    const igStat = appData.stats.find(
+      (s) => s.id === 'st_3' || /instagram.*obunachi/i.test(s.label || '')
+    );
+    if (igStat && igStat.value !== igVal) {
+      igStat.value = igVal;
+      changed = true;
+    }
+
+    const igPlat = appData.platforms.find((p) => /instagram/i.test(p.name || ''));
+    if (igPlat && igPlat.meta) {
+      const updatedMeta = igPlat.meta.replace(/^[\d\s.,]+[KMB]?\+?\s+obunachi/i, `${igVal} obunachi`);
+      if (updatedMeta !== igPlat.meta) {
+        igPlat.meta = updatedMeta;
+        changed = true;
+      }
+    }
+  }
+
+  if (live.youtube && live.youtube.display) {
+    const ytVal = live.youtube.display;
+    const ytStat = appData.stats.find(
+      (s) => s.id === 'st_4' || /youtube.*obunachi/i.test(s.label || '')
+    );
+    if (ytStat && ytStat.value !== ytVal) {
+      ytStat.value = ytVal;
+      changed = true;
+    }
+
+    const ytPlat = appData.platforms.find((p) => /youtube/i.test(p.name || ''));
+    if (ytPlat && ytPlat.meta) {
+      const updatedMeta = ytPlat.meta.replace(/^[\d\s.,]+[KMB]?\+?\s+obunachi/i, `${ytVal} obunachi`);
+      if (updatedMeta !== ytPlat.meta) {
+        ytPlat.meta = updatedMeta;
+        changed = true;
+      }
+    }
+  }
+
+  if (changed) saveLocalData();
+  return changed;
+}
+
+async function fetchLiveSocialStats(forceRefresh = false) {
+  try {
+    const url = forceRefresh
+      ? `${APP_CONFIG.API.SOCIAL_STATS}?refresh=1`
+      : APP_CONFIG.API.SOCIAL_STATS;
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) return null;
+    const payload = await res.json();
+    if (payload && payload.ok) {
+      applySocialStatsToAppData(payload);
+      return payload;
+    }
+  } catch (err) {
+    // Offline/static server fallback
+  }
+  return null;
+}
